@@ -1,0 +1,323 @@
+/* Reset */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f9f9f9;
+  color: #333;
+  line-height: 1.5;
+}
+
+/* Header */
+header {
+  text-align: center;
+  padding: 1rem 0.5rem;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+}
+/* Logo no header */
+header .logo {
+  max-width: 200px;  /* ajusta o tamanho da logo */
+  height: auto;
+  display: block;
+  margin: 0 auto 10px; /* centraliza e dá espaçamento abaixo */
+}
+
+header p { color:#666; margin-top:6px; }
+
+/* Container - concentra os cards no centro */
+.galeria-container {
+  position: relative;
+  max-width: 980px;    /* limita largura para evitar colunas extras */
+  margin: 2rem auto;
+  padding: 0 20px;
+}
+
+/* Grade fixa: 3 colunas no desktop, 2 no tablet, 1 no mobile */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(3, 300px); /* exatamente 3 colunas */
+  justify-content: center;                  /* centraliza a grade */
+  gap: 35px;                                /* espaço menor entre cards */
+  padding: 1.5rem 0;
+  max-height: 840px; /* 2 linhas + metade da 3ª (320px card *2 + 160px metade + gaps) */
+  overflow: hidden;
+  transition: max-height 0.45s ease;
+}
+
+/* Quando expandir, mostra tudo */
+.galeria-container.expanded .galeria {
+  max-height: none;
+}
+
+/* Card (mais quadrado, centrado) */
+.card {
+  width: 300px;              /* largura fixa que garante 3 colunas */
+  height: 320px;             /* altura fixa pra ficar quadrado-ish */
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: transform 0.25s;
+}
+.card:hover { transform: translateY(-6px); }
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display:block;
+}
+
+.card h3 {
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  color: #502c2c;
+  flex: 1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* Saiba mais */
+.saiba-mais {
+  margin: 0.9rem;
+  padding: 0.56rem 1rem;
+  background: #27ae60;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background 0.22s;
+}
+.saiba-mais:hover { background: #1e8449; }
+
+/* Fade visual (cobre parte da 3ª linha) */
+.fade {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 200px; /* cobre mais da 3ª linha */
+  background: linear-gradient(to bottom, rgba(249,249,249,0) 0%, #f9f9f9 100%);
+  pointer-events: none; /* permite clicar no botão sobreposto */
+  z-index: 1;
+  transition: opacity 0.35s;
+}
+
+/* Ao expandir, esconder visual do fade */
+.galeria-container.expanded .fade {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Botão Ver mais - separado, centralizado e sobreposto */
+.ver-mais-container {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 20px;
+  z-index: 3; /* acima do fade */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  pointer-events: auto;
+}
+
+.ver-mais {
+  padding: 0.64rem 1.6rem;
+  background: #ffffff;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 28px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.09);
+  cursor: pointer;
+  transition: transform 0.18s, background 0.18s;
+}
+.ver-mais:hover { transform: translateY(-3px); background:#f6f6f6; }
+
+/* WhatsApp fixo (sem alteração) */
+.whatsapp {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.18);
+  z-index: 999;
+}
+.whatsapp img { width:34px; height:34px; }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1.6rem;
+  background: #2c3e50;
+  color: #fff;
+  margin-top: 2rem;
+}
+
+/* Responsividade */
+@media (max-width: 992px) {
+  .galeria { grid-template-columns: repeat(2, 300px); }
+  .galeria { gap: 10px; }
+  .galeria-container { max-width: 660px; }
+}
+
+@media (max-width: 640px) {
+  .galeria { grid-template-columns: 1fr; justify-items: center; }
+  .card { width: 92%; max-width: 420px; height: auto; }
+  .card img { height: 160px; }
+  .galeria { max-height: calc( (160px + 130px) * 2 + 80px ); /* adapta visual no mobile */ }
+  .fade { height: 140px; }
+  .ver-mais-container { bottom: 12px; }
+}
+
+
+
+.destaques-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+
+.destaque-principal .info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.destaque-principal span {
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #ccc;
+}
+
+.destaque-principal h3 {
+  font-size: 1.2rem;
+  margin: 5px 0;
+}
+
+.destaque-principal .detalhes {
+  font-size: 0.85rem;
+  color: #ddd;
+  margin: 5px 0;
+}
+
+.destaque-principal .preco {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #f1c40f;
+  margin-top: 5px;
+}
+
+/* Lista lateral */
+.destaques-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.destaque-card {
+  background: #1e1e1e;
+  padding: 1rem;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.destaque-card:hover {
+  border: 1px solid #f1c40f;
+}
+
+.destaque-card span {
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #aaa;
+}
+
+.destaque-card h4 {
+  margin: 5px 0;
+  font-size: 1rem;
+}
+
+.destaque-card .detalhes {
+  font-size: 0.8rem;
+  color: #ddd;
+}
+
+/* Seção Destaques */
+.destaques {
+  background: #f9f9f9;   /* mesmo padrão da página inicial */
+  color: #333;
+  padding: 3rem 2rem;
+}
+
+.destaques h2 {
+  text-align: center;
+  margin-bottom: 2rem;
+  font-size: 1.5rem;
+  letter-spacing: 1px;
+  color: #222;
+}
+
+/* Destaque principal reduzido */
+.destaque-principal {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  max-height: 350px; /* altura menor */
+}
+
+.destaque-principal img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+}
+
+.overlay-info {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 1rem;
+  background: rgba(0,0,0,0.6); /* volta pro fundo escuro do texto */
+  color: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+}
+
+
+.overlay-info .cidade {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: #f0f0f0;
+}
+
+.overlay-info h3 {
+  font-size: 1.1rem;
+  margin-top: 5px;
+}
+
+.overlay-info .preco {
+  font-weight: bold;
+  font-size: 1rem;
+  color: #f1c40f;
+}
+
